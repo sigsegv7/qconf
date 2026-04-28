@@ -21,5 +21,21 @@ qconf_state_init(struct qconf_state *state, const char *path)
         return -1;
     }
 
+    if (ptrbox_init(&state->ptrbox) < 0) {
+        close(state->in_fd);
+        return -1;
+    }
+
     return 0;
+}
+
+void
+qconf_state_destroy(struct qconf_state *state)
+{
+    if (state == NULL) {
+        return;
+    }
+
+    close(state->in_fd);
+    ptrbox_destroy(&state->ptrbox);
 }

@@ -8,6 +8,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include "qconf/common.h"
+#include "qconf/state.h"
 
 /* Input configuration file */
 static char *input_file = NULL;
@@ -25,6 +26,18 @@ static void
 version(void)
 {
     printf("Q(uick) config %s\n", QCONF_VERSION);
+}
+
+static void
+qconf_run(void)
+{
+    struct qconf_state state;
+
+    if (qconf_state_init(&state, input_file) < 0) {
+        return;
+    }
+
+    qconf_state_destroy(&state);
 }
 
 int
@@ -51,7 +64,8 @@ main(int argc, char **argv)
                 fprintf(stderr, "out of memory!\n");
                 return -1;
             }
-            return 0;
+
+            break;
         }
     }
 
@@ -60,6 +74,7 @@ main(int argc, char **argv)
         return -1;
     }
 
+    qconf_run();
     free(input_file);
     return 0;
 }
